@@ -229,3 +229,4 @@ C:\Users\asus\Desktop\session1-task1\session1-task1\obj\Debug\net9.0\refint\sess
 C:\Users\asus\Desktop\session1-task1\session1-task1\obj\Debug\net9.0\session1_task1.pdb
 C:\Users\asus\Desktop\session1-task1\session1-task1\obj\Debug\net9.0\session1_task1.genruntimeconfig.cache
 C:\Users\asus\Desktop\session1-task1\session1-task1\obj\Debug\net9.0\ref\session1_task1.dll
+C:\Users\asus\Desktop\session1-task1\session1-task1\obj\Debug\net9.0\session1_task1.sourcelink.json

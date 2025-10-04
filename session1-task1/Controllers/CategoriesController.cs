@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using session1_task1.Data;
+using session1_task1.Models;
 
 namespace session1_task1.Controllers
 {
@@ -15,6 +16,55 @@ namespace session1_task1.Controllers
         {
             var category = context.Categories.Find(Id);
             return View("Details",category);
+        }
+        public ViewResult Create()
+        {
+            return View("Create",new Category());
+        }
+        public IActionResult Store(Category request)
+        {
+            if (ModelState.IsValid)
+            {
+                context.Categories.Add(request);
+                context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View("Create", request);
+
+        }
+
+        public RedirectToActionResult Delete(int id) { 
+            var category = context.Categories.Find(id);
+            context.Categories.Remove(category);
+            context.SaveChanges();
+            return RedirectToAction("Index");
+        }
+        public ViewResult Edit(int id)
+        {
+            var category = context.Categories.Find(id);
+            if (category == null)
+            {
+                return View("Error");
+            }
+            return View("Edit", category);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(int id, Category request)
+        {
+            if (id != request.Id)
+            {
+                return BadRequest();
+            }
+
+            if (ModelState.IsValid)
+            {
+                context.Entry(request).State = Microsoft.EntityFrameworkCore.EntityState.Modified;
+                context.SaveChanges();
+                return RedirectToAction("Index");
+            }
+            return View("Edit", request);
         }
     }
 }

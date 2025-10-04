@@ -20,9 +20,9 @@ namespace session1_task1.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Category>().HasData(
-                new Category { Id = 1, Name = "Tariq 1" },
-                new Category { Id = 2, Name = "Tariq 2" },
-                new Category { Id = 3, Name = "Tariq 3" }
+                new Category { Id = 1, Name = "Tariq 1" , Description="this is Tariq1"},
+                new Category { Id = 2, Name = "Tariq 2", Description = "this is Tariq2" },
+                new Category { Id = 3, Name = "Tariq 3" , Description = "this is Tariq3" }
                 );
 
         }

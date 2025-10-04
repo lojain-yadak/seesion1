@@ -29,9 +29,15 @@ namespace session1_task1.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
 
                     b.HasKey("Id");
 
@@ -41,16 +47,19 @@ namespace session1_task1.Migrations
                         new
                         {
                             Id = 1,
+                            Description = "this is Tariq1",
                             Name = "Tariq 1"
                         },
                         new
                         {
                             Id = 2,
+                            Description = "this is Tariq2",
                             Name = "Tariq 2"
                         },
                         new
                         {
                             Id = 3,
+                            Description = "this is Tariq3",
                             Name = "Tariq 3"
                         });
                 });

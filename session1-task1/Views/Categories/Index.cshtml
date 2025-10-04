@@ -4,11 +4,17 @@
         <tittle></tittle>
     </head>
     <body>
-        <h1> All Users</h1>
+    <h1> All Users</h1>
+     <a href="/categories/create">Create</a>
         <ul>
             @foreach(var item in @Model)
             {
-            <li>@item.Name <a href="/categories/details/@item.Id">Details</a></li>
+            <li class="p-2">@item.Name 
+                <a href="/categories/details/@item.Id" class="btn btn-outline-primary">Details</a>
+                <a href="/categories/delete/@item.Id" class="btn btn-outline-danger">Delete</a>
+                <a href="/categories/edit/@item.Id" class="btn btn-outline-warning">edit</a>
+            </li>
+            
         }
         </ul>
     </body>
